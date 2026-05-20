@@ -1,0 +1,8 @@
+# YOLOv8 dataset configuration — FireNet (fire only, quick test)
+path: ../data/processed/detect
+train: images/train
+val: images/val
+
+nc: 1
+names:
+  0: fire

@@ -151,6 +151,7 @@ class FireAlarmPipeline:
     def _main_display_loop(self):
         logger.info("Display loop started. Press 'q' to quit, 'p' to pause, 's' to screenshot.")
         paused = False
+        vis = None
 
         while not self.stop_event.is_set():
             if not paused:
@@ -180,10 +181,10 @@ class FireAlarmPipeline:
             elif key == ord('p'):
                 paused = not paused
                 logger.info("Paused" if paused else "Resumed")
-            elif key == ord('s'):
+            elif key == ord('s') and vis is not None:
                 import time
                 ts = int(time.time())
-                cv2.imwrite(f"screenshot_{ts}.jpg", cv2.imread("Fire Alarm - Visual Large Model"))
+                cv2.imwrite(f"screenshot_{ts}.jpg", vis)
                 logger.info(f"Screenshot saved: screenshot_{ts}.jpg")
 
         logger.info("Display loop exited.")
